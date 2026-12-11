@@ -1,0 +1,33 @@
+{
+  "employee": [
+    {
+      "empID": "Emp-001",
+      "empname": "Dexter",
+      "empSalary": "99999",
+      "id": "dZJOuYkXn70"
+    },
+    {
+      "empID": "Emp-003",
+      "empname": "Klaus",
+      "empSalary": "20000",
+      "empDesg": "Developer",
+      "id": "9ZpXZZRd4AY"
+    },
+    {
+      "empID": "Emp-005",
+      "empname": "Kirtikumar",
+      "empSalary": "69123",
+      "empDesg": "Manager",
+      "id": "BwGshAxE7b4"
+    },
+    {
+      "empID": "Emp-004",
+      "empname": "Kitikumar",
+      "empSalary": "79797",
+      "empDesg": "Developer",
+      "profilePhoto": "src/uploads/images/2106c717-3249-4c1f-936b-5fb72d4e00cc.png",
+      "id": "XJd6cJKNbi8"
+    }
+  ],
+  "$schema": "./node_modules/json-server/schema.json"
+}
