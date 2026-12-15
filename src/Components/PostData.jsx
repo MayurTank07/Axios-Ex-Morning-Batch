@@ -95,9 +95,9 @@ const PostData = () => {
             console.log(response.data);
 
 
-            // Step 4: Redirect to Home Page
+            // Step 4: Return to the admin dashboard after creating an employee.
 
-            navigate("/", {
+            navigate("/admin", {
                 state: {
                     message: "Employee Added Successfully!"
                 }

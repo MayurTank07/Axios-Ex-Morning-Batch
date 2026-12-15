@@ -5,7 +5,7 @@ import React, {
 
 import axios from "axios";
 
-import { useNavigate } from "react-router-dom";
+import { useNavigate, useSearchParams } from "react-router-dom";
 
 import EmployeeForm from "./EmployeeForm";
 
@@ -17,6 +17,8 @@ import {
 const UpdateData = () => {
 
     const navigate = useNavigate();
+    const [searchParams] = useSearchParams();
+    const requestedId = searchParams.get("employee");
 
     const [employees, setEmployees] = useState([]);
 
@@ -41,7 +43,8 @@ const UpdateData = () => {
 
     // GET - Fetch existing employees
 
-    const getEmployees = async () => {
+    useEffect(() => {
+      const getEmployees = async () => {
 
         try {
 
@@ -51,6 +54,22 @@ const UpdateData = () => {
 
             setEmployees(response.data);
 
+            // Preselect the employee named by a dashboard edit icon.
+            const requestedEmployee = response.data.find(
+                (emp) => String(emp.id) === requestedId
+            );
+
+            if (requestedEmployee) {
+                setSelectedId(String(requestedEmployee.id));
+                setEmployee({
+                    empID: requestedEmployee.empID,
+                    empname: requestedEmployee.empname,
+                    empSalary: requestedEmployee.empSalary,
+                    empDesg: requestedEmployee.empDesg || "",
+                    profilePhoto: requestedEmployee.profilePhoto || ""
+                });
+            }
+
         } catch (error) {
 
             console.log(error);
@@ -59,14 +78,10 @@ const UpdateData = () => {
 
         }
 
-    };
+      };
 
-
-    useEffect(() => {
-
-        getEmployees();
-
-    }, []);
+      getEmployees();
+    }, [requestedId]);
 
 
     // Select Employee
@@ -192,9 +207,8 @@ const UpdateData = () => {
             console.log(response.data);
 
 
-            // Redirect to Home Page
-
-            navigate("/", {
+            // Return to the admin dashboard after updating an employee.
+            navigate("/admin", {
 
                 state: {
 

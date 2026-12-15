@@ -1,60 +1,47 @@
-import React from "react";
-
 import {
-    BrowserRouter,
-    Routes,
-    Route,
-    Navigate
+  BrowserRouter,
+  Navigate,
+  Route,
+  Routes,
 } from "react-router-dom";
 
-import Home from "./Components/Home";
 import GetData from "./Components/GetData";
+import Home from "./Components/Home";
 import PostData from "./Components/PostData";
 import UpdateData from "./Components/UpdateData";
 import DeleteData from "./Components/DeleteData";
+import Login from "./pages/Login";
+import Dashboard from "./pages/Dashboard";
 
-const App = () => {
+function ProtectedRoute({ children }) {
+  const isLoggedIn = sessionStorage.getItem("adminLoggedIn") === "true";
 
-    return (
+  return isLoggedIn ? children : <Navigate to="/login" replace />;
+}
 
-        <BrowserRouter>
+export default function App() {
+  return (
+    <BrowserRouter>
+      <Routes>
+        <Route path="/" element={<GetData />} />
+        <Route path="/login" element={<Login />} />
 
-            <Routes>
+        <Route
+          path="/admin"
+          element={
+            <ProtectedRoute>
+              <Home />
+            </ProtectedRoute>
+          }
+        >
+          <Route index element={<Dashboard />} />
+          <Route path="add" element={<PostData />} />
+          <Route path="update" element={<UpdateData />} />
+          <Route path="delete" element={<DeleteData />} />
+        </Route>
 
-                <Route path="/" element={<Home />}>
-
-                    <Route
-                        index
-                        element={<GetData />}
-                    />
-
-                    <Route
-                        path="add"
-                        element={<PostData />}
-                    />
-
-                    <Route
-                        path="update"
-                        element={<UpdateData />}
-                    />
-
-                    <Route
-                        path="delete"
-                        element={<DeleteData />}
-                    />
-
-                    <Route
-                        path="*"
-                        element={<Navigate to="/" replace />}
-                    />
-
-                </Route>
-
-            </Routes>
-
-        </BrowserRouter>
-
-    );
-};
-
-export default App;
+        <Route path="*" element={<Navigate to="/" replace />} />
+      </Routes>
+    </BrowserRouter>
+  );
+}

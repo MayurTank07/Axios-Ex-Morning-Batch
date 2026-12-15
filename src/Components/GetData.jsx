@@ -69,6 +69,11 @@ const GetData = () => {
 
         <div className="container mt-5">
 
+            {/* Public site heading, visible without an admin login. */}
+            <div className="d-flex justify-content-between align-items-center mb-4">
+                <h1 className="h3 mb-0">Employee Management</h1>
+            </div>
+
             {/* Page Header */}
 
             <div className="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
@@ -97,12 +102,16 @@ const GetData = () => {
                         Refresh
                     </button>
 
-                    <Link
-                        to="/add"
-                        className="btn btn-primary"
-                    >
-                        + Add Employee
-                    </Link>
+                    {/* Visitors log in; signed-in admins can open their dashboard. */}
+                    {sessionStorage.getItem("adminLoggedIn") === "true" ? (
+                        <Link to="/admin" className="btn btn-primary">
+                            Admin dashboard
+                        </Link>
+                    ) : (
+                        <Link to="/login" className="btn btn-primary">
+                            Admin login
+                        </Link>
+                    )}
 
                 </div>
 
@@ -150,6 +159,7 @@ const GetData = () => {
                 </div>
 
             )}
+
 
 
             {/* Employee Cards */}
@@ -279,11 +289,9 @@ const GetData = () => {
 
                     <h4>No Employees Found</h4>
 
-                    <Link
-                        to="/add"
-                        className="btn btn-primary mt-3"
-                    >
-                        Add First Employee
+                    {/* Creating the first employee requires admin access. */}
+                    <Link to="/login" className="btn btn-primary mt-3">
+                        Admin login
                     </Link>
 
                 </div>

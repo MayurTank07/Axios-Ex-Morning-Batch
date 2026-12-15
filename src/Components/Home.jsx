@@ -1,80 +1,44 @@
-import React from "react";
+import { NavLink, Outlet, useNavigate } from "react-router-dom";
 
-import {
-    NavLink,
-    Outlet
-} from "react-router-dom";
+export default function Home() {
+  const navigate = useNavigate();
 
-const Home = () => {
+  function logout() {
+    sessionStorage.removeItem("adminLoggedIn");
+    navigate("/", { replace: true });
+  }
 
-    const navClass = ({ isActive }) => {
+  const navClass = ({ isActive }) =>
+    isActive ? "btn btn-light" : "btn btn-outline-light";
 
-        return isActive
-            ? "btn btn-light"
-            : "btn btn-outline-light";
+  return (
+    <div className="bg-light min-vh-100">
+      <nav className="navbar navbar-dark bg-dark py-3">
+        <div className="container d-flex flex-wrap align-items-center gap-2">
+          <NavLink to="/" className="navbar-brand fw-bold me-auto">
+            Employee Management
+          </NavLink>
 
-    };
+          <NavLink to="/admin" end className={navClass}>
+            Dashboard
+          </NavLink>
+          <NavLink to="/admin/add" className={navClass}>
+            Add
+          </NavLink>
 
-    return (
-
-        <div className="bg-light min-vh-100">
-
-            <nav className="navbar navbar-dark bg-dark py-3">
-
-                <div className="container d-flex flex-wrap gap-3">
-
-                    <NavLink
-                        to="/"
-                        className="navbar-brand fw-bold"
-                    >
-                        Employee Management
-                    </NavLink>
-
-                    <div className="d-flex flex-wrap gap-2">
-
-                        <NavLink
-                            to="/"
-                            end
-                            className={navClass}
-                        >
-                            Home
-                        </NavLink>
-
-                        <NavLink
-                            to="/add"
-                            className={navClass}
-                        >
-                            Add Employee
-                        </NavLink>
-
-                        <NavLink
-                            to="/update"
-                            className={navClass}
-                        >
-                            Update Employee
-                        </NavLink>
-
-                        <NavLink
-                            to="/delete"
-                            className={navClass}
-                        >
-                            Delete Employee
-                        </NavLink>
-
-                    </div>
-
-                </div>
-
-            </nav>
-
-            <main className="pb-5">
-
-                <Outlet />
-
-            </main>
-
+          <button
+            type="button"
+            className="btn btn-outline-warning"
+            onClick={logout}
+          >
+            Log out
+          </button>
         </div>
-    );
-};
+      </nav>
 
-export default Home;
+      <main className="pb-5">
+        <Outlet />
+      </main>
+    </div>
+  );
+}
